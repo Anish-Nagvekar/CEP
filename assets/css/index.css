@@ -1,0 +1,144 @@
+/* keep your original base and feel, only small fixes to z-index & buttons */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: url("../images/cep.png") no-repeat center center fixed;
+  background-size: cover;
+  background-color: #dff3fb;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* subtle overlay for readability but non-blocking */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  pointer-events: none; /* important so overlay doesn't block clicks */
+  z-index: 0;
+}
+
+/* NAV - same look but ensure it's above overlay */
+nav {
+  background: rgba(11,61,145,0.95);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: relative; /* keep layout unchanged */
+  z-index: 3; /* higher than overlay so links/buttons clickable */
+  align-items: center;
+}
+
+/* logo */
+nav .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #cfe8ff;
+}
+
+/* nav list */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Source pill (same as before) */
+nav ul li a.source {
+  background: #ff7a00;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  color: #fff;
+}
+
+/* prominent login link styled like button but keeps nav layout */
+nav ul li a.login-link {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.08);
+  color: #cfe8ff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Hover states to be obvious */
+nav ul li a.source:hover,
+nav ul li a.login-link:hover {
+  filter:brightness(0.95);
+  text-decoration: none;
+}
+
+/* HERO - keep same visual (ensure it sits under nav) */
+.hero {
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 1;
+  color: #05204a;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  /* add small top padding so hero text doesn't sit under the nav */
+  padding-top: calc(3rem + 12px);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.mission {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* CATEGORIES - restore orange button look */
+.categories {
+  margin: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* remove anchor underline and ensure button stays visible */
+.categories a {
+  text-decoration: none;
+}
+
+/* button look restored */
+.categories button {
+  padding: 1rem 2rem;
+  border: none;
+  background: #ff7a00;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.08s ease;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+
+.categories button:hover {
+  background: #e56a00;
+  transform: translateY(-2px);
+}
+
+/* small screens keep same feel */
+@media (max-width: 880px) {
+  .hero h1 { font-size: 1.5rem; }
+  .mission { font-size: 1rem; }
+  nav { padding: 0.8rem 1rem; }
+  .categories { margin: 1rem; }
+}

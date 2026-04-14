@@ -1,0 +1,6 @@
+body {
+  background: url('../assets/images/allinonet.png') no-repeat center center;
+  background-size: cover;
+  background-color: #dff3fb;
+  min-height: 100vh;
+}
